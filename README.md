@@ -28,7 +28,7 @@ In this setup, SAM reaches the broader basin and has the lower sampled neighborh
 
 ## Video walkthrough
 
-[Download the captioned demo (8:43)](https://github.com/fang150/Optimization_Methods_Playground/releases/download/sam-demo-2026-12-29/Optimization_Lab_With_SAM_Captioned.mp4) — an introduction to the method families and controls, followed by several comparisons. The dedicated SAM chapter starts at **6:58** and shows its radius setting, iteration paths, results, and limitations. The [release page](https://github.com/fang150/Optimization_Methods_Playground/releases/tag/sam-demo-2026-12-29) also has separate SRT and VTT subtitle files.
+[Open the captioned video player (8:43)](https://fang150.github.io/Optimization_Methods_Playground/watch.html) — an introduction to the method families and controls, followed by several comparisons. The dedicated SAM chapter starts at **6:58** and shows its radius setting, iteration paths, results, and limitations. You can also [download the MP4](https://github.com/fang150/Optimization_Methods_Playground/releases/download/sam-demo-2026-12-29/Optimization_Lab_With_SAM_Captioned.mp4) or get separate SRT and VTT subtitles from the [release page](https://github.com/fang150/Optimization_Methods_Playground/releases/tag/sam-demo-2026-12-29).
 
 ## Test
 

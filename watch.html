@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch the Optimization Lab demo</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #121722; color: #e6edf7; line-height: 1.55; }
+    a { color: #a9c0ff; }
+    a:hover { color: #d4e0ff; }
+    header { max-width: 1140px; margin: auto; padding: 18px 24px; display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    header a { text-decoration: none; font-weight: 650; }
+    header .secondary { font-size: 14px; font-weight: 500; }
+    main { max-width: 1140px; margin: auto; padding: 24px 24px 60px; }
+    .eyebrow { margin: 0 0 8px; color: #9dbaff; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 45px); line-height: 1.15; letter-spacing: -.035em; }
+    .intro { max-width: 850px; margin: 0 0 24px; color: #b4c0d2; font-size: 17px; }
+    .player { overflow: hidden; border: 1px solid #354055; border-radius: 16px; background: #080b11; box-shadow: 0 16px 45px #0005; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 2612 / 1424; background: #080b11; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
+    button { border: 1px solid #87a9ff; border-radius: 8px; background: #83a7ff; color: #131d30; padding: 10px 15px; font: 650 14px system-ui, -apple-system, sans-serif; cursor: pointer; }
+    button:hover { background: #a9c0ff; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .actions a { font-size: 14px; }
+    .note { color: #aebbd0; font-size: 14px; }
+    .error { color: #ffd0cf; }
+    h2 { margin: 34px 0 8px; font-size: 19px; }
+    section p { max-width: 850px; margin-top: 0; color: #b4c0d2; }
+    @media (max-width: 600px) { header { padding: 16px; } main { padding: 20px 16px 42px; } .intro { font-size: 15px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./index.html">← Optimization Lab</a>
+    <a class="secondary" href="https://github.com/fang150/Optimization_Methods_Playground/releases/tag/sam-demo-2026-12-29">Release files ↗</a>
+  </header>
+  <main>
+    <p class="eyebrow">Video walkthrough · 8:43</p>
+    <h1>Optimization methods, in motion</h1>
+    <p class="intro">Explore the method families and controls, then compare their paths and costs across several problems. The final chapter introduces sharpness-aware minimization (SAM).</p>
+    <div class="player">
+      <video id="demo" controls playsinline preload="metadata" width="2612" height="1424" aria-label="Captioned Optimization Lab walkthrough">
+        <source src="https://github.com/fang150/Optimization_Methods_Playground/releases/download/sam-demo-2026-12-29/Optimization_Lab_With_SAM_Captioned.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="https://github.com/fang150/Optimization_Methods_Playground/releases/download/sam-demo-2026-12-29/Optimization_Lab_With_SAM_Captioned.mp4">Download the MP4</a> instead.
+      </video>
+    </div>
+    <div class="actions">
+      <button id="jump-sam" type="button">Jump to SAM · 6:58</button>
+      <a href="https://github.com/fang150/Optimization_Methods_Playground/releases/download/sam-demo-2026-12-29/Optimization_Lab_With_SAM_Captioned.mp4">Download MP4 (422 MB)</a>
+      <a href="https://github.com/fang150/Optimization_Methods_Playground/releases/download/sam-demo-2026-12-29/Optimization_Lab_With_SAM_Subtitles.vtt">VTT subtitles</a>
+      <a href="https://github.com/fang150/Optimization_Methods_Playground/releases/download/sam-demo-2026-12-29/Optimization_Lab_With_SAM_Subtitles.srt">SRT subtitles</a>
+    </div>
+    <p class="note">Subtitles are already visible in the video. Playback may take a moment to start because the file is 422 MB.</p>
+    <p id="video-error" class="note error" role="status" hidden>Video playback is unavailable here. Use “Download MP4” or open the release files.</p>
+    <section aria-labelledby="sam-heading">
+      <h2 id="sam-heading">SAM comparison · 6:58</h2>
+      <p>The sharp-versus-flat example compares gradient descent with SAM at the same starting point. Watch how their paths diverge, then compare point loss, sampled nearby worst loss, and gradient evaluations. This synthetic demonstration does not measure generalization.</p>
+    </section>
+  </main>
+  <script>
+    const video = document.getElementById('demo');
+    document.getElementById('jump-sam').addEventListener('click', () => {
+      const jump = () => {
+        video.currentTime = 418;
+        const playing = video.play();
+        if (playing) playing.catch(() => {});
+      };
+      if (video.readyState >= 1) jump();
+      else video.addEventListener('loadedmetadata', jump, { once: true });
+    });
+    video.addEventListener('error', () => { document.getElementById('video-error').hidden = false; });
+  </script>
+</body>
+</html>
